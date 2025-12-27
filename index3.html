@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brotherhood Forever 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --accent: #4facfe;
+  --accent2: #c2e9fb;
+  --glass: rgba(255,255,255,0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  padding: 42px 34px;
+  border-radius: 26px;
+  max-width: 820px;
+  text-align: center;
+  box-shadow: 0 0 45px rgba(0,0,0,0.6);
+  animation: fadeIn 1.6s ease;
+}
+
+/* ===== IMAGE SECTION ===== */
+.photos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.photo {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(79,172,254,0.6);
+  border: 3px solid rgba(79,172,254,0.7);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo.left,
+.photo.right {
+  width: 120px;
+  height: 160px;
+  opacity: 0.85;
+}
+
+.photo.main {
+  width: 170px;
+  height: 210px;
+  transform: scale(1.05);
+}
+
+/* ===== TEXT ===== */
+h1 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  opacity: 0.85;
+  margin-bottom: 22px;
+}
+
+.message {
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-bottom: 26px;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #000;
+  box-shadow: 0 8px 25px rgba(79,172,254,0.45);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.signature {
+  margin-top: 24px;
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* ===== EFFECTS ===== */
+.confetti, .heart {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+.heart {
+  width: 12px;
+  height: 12px;
+  background: red;
+  transform: rotate(45deg);
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: red;
+  border-radius: 50%;
+}
+
+.heart::before { top: -6px; left: 0; }
+.heart::after { left: -6px; top: 0; }
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.pulse {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(79,172,254,0.6); }
+  70% { box-shadow: 0 0 0 25px rgba(79,172,254,0); }
+  100% { box-shadow: 0 0 0 0 rgba(79,172,254,0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <!-- 🔹 PHOTO SECTION -->
+  <div class="photos">
+    <div class="photo left">
+      <img src="pic-left1.jpg.jpeg" alt="Brotherhood memory">
+    </div>
+
+    <div class="photo main">
+      <img src="pic-main2.jpg.jpeg" alt="Main brother photo">
+    </div>
+
+    <div class="photo right">
+      <img src="pic-right3.jpg.jpeg" alt="Pharmacist life">
+    </div>
+  </div>
+
+  <h1>Happy Birthday, My Brother AHMAD 💙</h1>
+
+  <div class="subtitle">Brotherhood • loyality • love</div>
+
+  <!-- ✅ UPDATED MESSAGE -->
+  <p class="message">
+    Another year stronger. Another year wiser.<br><br>
+
+    I hope this year brings you wins, peace, and moments you’ll be proud of.
+    Stay solid, stay real — the best is still ahead.<br><br>
+
+    May Allah grant you happiness, success, and blessings beyond what you ever imagined.
+  </p>
+
+  <div class="buttons">
+    <button onclick="celebrate()">🎉 Celebrate</button>
+    <button onclick="love()">💙 Brotherhood</button>
+    <button onclick="medical()">💊 Pharmacist</button>
+    <button onclick="reveal()">📜 Message</button>
+  </div>
+
+  <p class="signature" id="signature">
+    Brotherhood is not explained — it is felt.Not everyone gets a brother by blood — some earn it by loyalty.
+Proud to call you mine 🤜🤛.<br>
+    Proud to walk beside you 🤍
+  </p>
+
+</div>
+
+<script>
+function celebrate() {
+  for (let i = 0; i < 60; i++) {
+    let c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+}
+
+function love() {
+  for (let i = 0; i < 30; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }
+}
+
+function medical() {
+  const card = document.getElementById("card");
+  card.classList.add("pulse");
+  setTimeout(() => card.classList.remove("pulse"), 4000);
+}
+
+function reveal() {
+  document.getElementById("signature").style.opacity = "1";
+}
+</script>
+
+</body>
+</html>
